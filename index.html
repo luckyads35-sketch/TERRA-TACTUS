@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stone">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERRA TACTUS | raw earth · textile artifact</title>
+  <!-- Sophisticated serif + geometric sans for mineral warmth -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (sharp + solid mix) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0e0c0a;
+      --surface: #1b1713;
+      --surface-elevated: #25201b;
+      --text: #ede6db;
+      --text-soft: #bcab94;
+      --text-muted: #5e5243;
+      --accent: #b87c4f;
+      --accent-glow: #cf8e5e;
+      --accent-deep: #9a623d;
+      --accent-subtle: #2f251f;
+      --border-light: #3c2e26;
+      --shadow-sm: 0 20px 35px -12px rgba(0,0,0,0.5);
+      --shadow-lg: 0 35px 50px -15px rgba(0,0,0,0.7);
+      --transition: 0.4s cubic-bezier(0.2, 0.85, 0.4, 1);
+      --radius-card: 28px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3efe8;
+      --surface: #ffffff;
+      --surface-elevated: #faf7f2;
+      --text: #2a241e;
+      --text-soft: #8b755d;
+      --text-muted: #ddd0c0;
+      --accent: #b46f3c;
+      --accent-glow: #c5824a;
+      --accent-deep: #9a5a2c;
+      --accent-subtle: #ebdfcf;
+      --border-light: #e1d5c6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      scroll-behavior: smooth;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-glow); border-radius: 10px; }
+
+    /* mineral header - raw stone slab */
+    .terra-header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(14, 12, 10, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--accent-deep);
+      transition: var(--transition);
+    }
+    [data-theme="light"] .terra-header {
+      background: rgba(243, 239, 232, 0.92);
+    }
+
+    .nav-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.7rem 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--accent-glow);
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent-glow), #e7bc8e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand span {
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+    }
+    .nav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--accent-glow); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent-glow);
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .utility-actions {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+    #themeToggle {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--accent-glow);
+      transition: 0.2s;
+    }
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .cart-icon:hover { color: var(--accent-glow); transform: scale(1.02);}
+    .cart-count {
+      background: var(--accent-deep);
+      color: var(--bg);
+      font-size: 0.5rem;
+      font-weight: 800;
+      border-radius: 40px;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -10px;
+      right: -16px;
+    }
+
+    /* HERO — canyon light + textured */
+    .hero-terra {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: 50% 25%;
+    }
+    .hero-terra::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.2) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 0 7%;
+    }
+    .hero-sub {
+      font-size: 0.65rem;
+      letter-spacing: 8px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--accent-glow);
+      text-transform: uppercase;
+      border-left: 3px solid var(--accent-glow);
+      padding-left: 0.8rem;
+    }
+    .hero-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      color: #fef2e0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-offer {
+      font-size: 0.8rem;
+      font-weight: 400;
+      margin-bottom: 2.2rem;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+      text-decoration: none;
+      color: #120f0c;
+      border-radius: 40px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      background: var(--accent-deep);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 20px -8px rgba(0,0,0,0.4);
+    }
+
+    .collection-header {
+      max-width: 1440px;
+      margin: 5rem auto 1rem auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--accent-subtle);
+      padding-bottom: 0.8rem;
+    }
+    .collection-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+    }
+    .collection-header p {
+      color: var(--accent-glow);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* product grid — brutalist but organic warmth */
+    .grid-terra {
+      max-width: 1440px;
+      margin: 2rem auto 5rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--accent-glow);}
+    .card-img {
+      position: relative;
+      aspect-ratio: 4 / 5.5;
+      overflow: hidden;
+      background: #201b16;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease-out;
+    }
+    .product-card:hover .card-img img { transform: scale(1.05); }
+    .quick-view {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 8px;
+      text-align: center;
+      border-radius: 60px;
+      opacity: 0;
+      transition: 0.25s;
+    }
+    .product-card:hover .quick-view { opacity: 1; }
+    .quick-view button {
+      background: var(--accent-glow);
+      border: none;
+      width: 90%;
+      padding: 0.7rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #0a0705;
+    }
+    .quick-view button:hover { background: #ffffff; color: #251e16; }
+    .product-meta {
+      padding: 1.2rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-tag h5 {
+      font-size: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      letter-spacing: 2px;
+    }
+    .product-tag h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .price-area { text-align: right; }
+    .price-sale { font-weight: 800; font-size: 1.1rem; color: var(--accent-glow); }
+    .price-old { font-size: 0.7rem; text-decoration: line-through; color: var(--text-muted); margin-left: 0.3rem; }
+
+    /* CART SIDEBAR — earthen sculptural */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(12px);
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+    .cart-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 500px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      border-radius: 32px 0 0 32px;
+    }
+    .cart-overlay.active .cart-sidebar {
+      transform: translateX(0);
+    }
+    .cart-header {
+      padding: 1.6rem;
+      border-bottom: 1px solid var(--accent-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--accent-glow);
+    }
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .cart-item-card {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: var(--surface-elevated);
+      border-radius: 22px;
+      position: relative;
+      border: 1px solid var(--accent-subtle);
+    }
+    .cart-img {
+      width: 75px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+    .cart-info { flex: 1; }
+    .cart-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .cart-price-text {
+      font-size: 0.75rem;
+      color: var(--accent-glow);
+      margin: 6px 0 4px;
+    }
+    .cart-qty-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .qty-btn {
+      background: var(--accent-subtle);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--text);
+    }
+    .remove-item {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .cart-footer {
+      padding: 1.6rem;
+      border-top: 1px solid var(--accent);
+      background: var(--surface);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      padding: 1rem;
+      border-radius: 60px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .checkout-btn:hover { background: var(--accent-deep); color: white; }
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+    }
+    footer {
+      background: var(--surface-elevated);
+      margin-top: 3rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--accent-subtle);
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent-glow);
+    }
+    .footer-ethics {
+      font-size: 0.55rem;
+      letter-spacing: 4px;
+      margin: 0.6rem 0;
+      color: var(--text-soft);
+    }
+    /* MODAL - minimal ritual */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(28px);
+      transition: opacity 0.3s ease;
+    }
+    .terra-modal {
+      background: var(--surface);
+      max-width: 540px;
+      width: 90%;
+      border: 1px solid var(--accent);
+      border-radius: 44px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 30px 55px rgba(0,0,0,0.6);
+    }
+    .modal-close-icon {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.3rem;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(184, 124, 79, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-radius: 100px;
+      border: 1px solid var(--accent-glow);
+      color: var(--accent-glow);
+      margin-bottom: 1rem;
+    }
+    .modal-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--accent-glow);
+    }
+    .modal-text {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+      color: var(--text-soft);
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.6rem;
+      flex-wrap: wrap;
+    }
+    .btn-modal {
+      background: var(--accent);
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      color: #0e0b08;
+    }
+    .btn-modal-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .fade-out-modal { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    @media (max-width: 780px) {
+      .nav-container { flex-direction: column; padding: 0.8rem; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+      .grid-terra { gap: 1rem; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBJZ7C7VV0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SBJZ7C7VV0');
+  </script>
+</head>
+<body>
+
+<div id="entryModal" class="modal-overlay">
+  <div class="terra-modal">
+    <button id="closeModalBtn" class="modal-close-icon"><i class="fa-regular fa-compass"></i></button>
+    <div class="modal-icon"><i class="fas fa-mound"></i></div>
+    <h2 class="modal-main-title">TERRA TACTUS</h2>
+    <p class="modal-text">Raw earth, stone-washed linen, and slow textiles born from ancient techniques. Enter a world where fabric feels like land.</p>
+    <div class="modal-buttons">
+      <button id="enterBtn" class="btn-modal">ENTER THE TERRITORY</button>
+      <button id="laterBtn" class="btn-modal-outline">WANDER LATER</button>
+    </div>
+  </div>
+</div>
+
+<header class="terra-header">
+  <div class="nav-container">
+    <div class="brand">TERRA TACTUS<span> · MATERIA</span></div>
+    <nav class="nav-links">
+      <a href="#gallery">ARTIFACTS</a>
+      <a href="#gallery">STONEWEAR</a>
+      <a href="#gallery">ORIGIN</a>
+      <a href="#">ATELIER</a>
+    </nav>
+    <div class="utility-actions">
+      <button id="themeToggle">🌓</button>
+      <div class="cart-icon" id="cartIcon">
+        <i class="fas fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-terra">
+    <div class="hero-content">
+      <div class="hero-sub">EARTH TO SKIN</div>
+      <h1 class="hero-main-title">TERRA TACTUS</h1>
+      <div class="hero-offer"><i class="fas fa-feather"></i> Limited soil-dyed collection — 15% off first artifact</div>
+      <a href="#gallery" class="btn-primary">EXCAVATE GARMENTS →</a>
+    </div>
+  </section>
+
+  <div class="collection-header" id="gallery">
+    <h2>Stonewashed · Organic Mineral Dye</h2>
+    <p>12 raw artifacts</p>
+  </div>
+
+  <div class="grid-terra" id="productGrid"></div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">TERRA TACTUS</div>
+    <div class="footer-ethics">SLOW STONE · INDIGENOUS FIBER · REGENERATIVE</div>
+    <p style="font-size:0.6rem; opacity:0.6;">© 2026 — each thread holds ancestral memory.</p>
+  </div>
+</footer>
+
+<div id="cartOverlay" class="cart-overlay">
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-leaf"></i> EARTH BASKET</h3>
+      <button class="close-cart" id="closeCartBtn"><i class="fas fa-times-circle"></i></button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      <div class="empty-state">Your land is bare. Add stone-dyed pieces.</div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="total-row"><span>Total (USD)</span><span id="cartTotalPrice">$0</span></div>
+      <button class="checkout-btn" id="checkoutBtn">🌾 GROUNDED CHECKOUT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const products = [
+    { id: 1, name: "Obsidian Tunic", category: "TUNICS", original: 520, discountPrice: 442, img: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=687&auto=format&fit=crop", alt: "tunic" },
+    { id: 2, name: "Sandstone Shirt", category: "TOPS", original: 380, discountPrice: 323, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=688&auto=format&fit=crop", alt: "shirt" },
+    { id: 3, name: "Clay Gown", category: "DRESSES", original: 2690, discountPrice: 2286, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=687&auto=format&fit=crop", alt: "gown" },
+    { id: 4, name: "Dust Pants", category: "BOTTOMS", original: 590, discountPrice: 501, img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop", alt: "pants" },
+    { id: 5, name: "Volcanic Knit", category: "KNIT", original: 720, discountPrice: 612, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=764&auto=format&fit=crop", alt: "knit" },
+    { id: 6, name: "Basalt Coat", category: "OUTER", original: 1890, discountPrice: 1606, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", alt: "coat" },
+    { id: 7, name: "Fern Skirt", category: "SKIRTS", original: 430, discountPrice: 365, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=687&auto=format&fit=crop", alt: "skirt" },
+    { id: 8, name: "Terracotta Jacket", category: "JACKETS", original: 2110, discountPrice: 1793, img: "https://plus.unsplash.com/premium_photo-1661313817350-1fa759c43a3b?q=80&w=1217&auto=format&fit=crop", alt: "jacket" },
+    { id: 9, name: "Driftwood Corset", category: "TOPS", original: 470, discountPrice: 399, img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=688&auto=format&fit=crop", alt: "corset" },
+    { id: 10, name: "Canyon Denim", category: "DENIM", original: 640, discountPrice: 544, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop", alt: "denim" },
+    { id: 11, name: "Earthen Gown", category: "EVENING", original: 2950, discountPrice: 2507, img: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=687&auto=format&fit=crop", alt: "gown" },
+    { id: 12, name: "Stone Vest", category: "LAYER", original: 495, discountPrice: 420, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", alt: "vest" }
+  ];
+
+  let cart = [];
+  const cartOverlay = document.getElementById('cartOverlay');
+  const cartIcon = document.getElementById('cartIcon');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsContainer = document.getElementById('cartItemsContainer');
+  const cartFooter = document.getElementById('cartFooter');
+  const cartTotalSpan = document.getElementById('cartTotalPrice');
+  const cartCountSpan = document.getElementById('cartCount');
+
+  function saveCart() { localStorage.setItem('TERRA_CART', JSON.stringify(cart)); }
+  function loadCart() { const saved = localStorage.getItem('TERRA_CART'); if(saved) { cart = JSON.parse(saved); } renderCart(); updateCartCount(); }
+  function updateCartCount() { cartCountSpan.innerText = cart.reduce((sum,i)=>sum+i.quantity,0); }
+
+  function renderCart() {
+    if(!cartItemsContainer) return;
+    if(cart.length === 0) {
+      cartItemsContainer.innerHTML = '<div class="empty-state">Your land is bare. Add stone-dyed pieces.</div>';
+      cartFooter.style.display = 'none';
+      updateCartCount(); saveCart(); return;
+    }
+    cartFooter.style.display = 'block';
+    let html = ''; let total = 0;
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      html += `<div class="cart-item-card" data-id="${item.id}">
+        <img class="cart-img" src="${item.img}" alt="${item.name}">
+        <div class="cart-info">
+          <h4>${item.name}</h4>
+          <div class="cart-price-text">$${item.price.toLocaleString()}</div>
+          <div class="cart-qty-control">
+            <button class="qty-btn dec-qty" data-id="${item.id}">−</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn inc-qty" data-id="${item.id}">+</button>
+          </div>
+        </div>
+        <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+      </div>`;
+    });
+    cartItemsContainer.innerHTML = html;
+    cartTotalSpan.innerText = `$${total.toLocaleString()}`;
+    document.querySelectorAll('.dec-qty').forEach(btn => btn.addEventListener('click', (e) => updateQty(parseInt(btn.dataset.id), -1)));
+    document.querySelectorAll('.inc-qty').forEach(btn => btn.addEventListener('click', (e) => updateQty(parseInt(btn.dataset.id), 1)));
+    document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', () => removeItem(parseInt(btn.dataset.id))));
+    updateCartCount(); saveCart();
+  }
+
+  function updateQty(id, delta) {
+    const idx = cart.findIndex(i=>i.id===id);
+    if(idx !== -1) {
+      let newQty = cart[idx].quantity + delta;
+      if(newQty <= 0) cart.splice(idx,1);
+      else cart[idx].quantity = newQty;
+      renderCart();
+    }
+  }
+  function removeItem(id) { cart = cart.filter(i=>i.id!==id); renderCart(); }
+
+  function addToCart(pid) {
+    const prod = products.find(p=>p.id===pid);
+    if(!prod) return;
+    const existing = cart.find(i=>i.id===pid);
+    if(existing) existing.quantity += 1;
+    else cart.push({id:prod.id, name:prod.name, price:prod.discountPrice, quantity:1, img:prod.img});
+    renderCart();
+    const btn = document.querySelector(`.add-btn-${pid}`);
+    if(btn) { let txt = btn.innerText; btn.innerText = "✦ ADDED"; setTimeout(()=>btn.innerText=txt, 800); }
+    cartOverlay.classList.add('active');
+  }
+
+  function renderProducts() {
+    const container = document.getElementById('productGrid');
+    if(!container) return;
+    container.innerHTML = '';
+    products.forEach(p => {
+      const disc = Math.round(((p.original - p.discountPrice)/p.original)*100);
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="card-img">
+          <img src="${p.img}" alt="${p.alt || p.name}" loading="lazy">
+          <div class="quick-view"><button class="add-btn-${p.id} add-to-cart-btn" data-id="${p.id}"><i class="fas fa-hand-peace"></i> ADD TO EARTH</button></div>
+        </div>
+        <div class="product-meta">
+          <div class="product-tag"><h5>${p.category}</h5><h4>${p.name}</h4></div>
+          <div class="price-area"><span class="price-sale">$${p.discountPrice.toLocaleString()}</span><span class="price-old">$${p.original.toLocaleString()}</span><div style="font-size:0.55rem; color:var(--accent-glow);">-${disc}%</div></div>
+        </div>`;
+      container.appendChild(card);
+    });
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => btn.addEventListener('click', (e) => addToCart(parseInt(btn.dataset.id))));
+  }
+
+  // theme toggling
+  function initTheme() {
+    const stored = localStorage.getItem('TERRA_THEME');
+    const darkPreferred = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = stored || (darkPreferred ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'stone' : 'light');
+    const toggle = document.getElementById('themeToggle');
+    if(toggle) toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+  function toggleTheme() {
+    const curr = document.documentElement.getAttribute('data-theme');
+    const next = curr === 'stone' ? 'light' : 'stone';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('TERRA_THEME', next === 'stone' ? 'dark' : 'light');
+    const toggleBtn = document.getElementById('themeToggle');
+    if(toggleBtn) toggleBtn.textContent = next === 'stone' ? '☀️' : '🌙';
+  }
+
+  // modal logic
+  const modalDiv = document.getElementById('entryModal');
+  const enterBtn = document.getElementById('enterBtn'), laterBtn = document.getElementById('laterBtn'), closeBtn = document.getElementById('closeModalBtn');
+  function closeModal() { if(modalDiv) { modalDiv.classList.add('fade-out-modal'); setTimeout(()=>modalDiv.style.display='none', 200); } }
+  if(enterBtn) enterBtn.addEventListener('click',closeModal);
+  if(laterBtn) laterBtn.addEventListener('click',closeModal);
+  if(closeBtn) closeBtn.addEventListener('click',closeModal);
+  if(modalDiv) modalDiv.addEventListener('click',(e)=> { if(e.target===modalDiv) closeModal(); });
+
+  // cart events
+  cartIcon?.addEventListener('click',()=> cartOverlay.classList.add('active'));
+  closeCartBtn?.addEventListener('click',()=> cartOverlay.classList.remove('active'));
+  cartOverlay?.addEventListener('click',(e)=> { if(e.target===cartOverlay) cartOverlay.classList.remove('active'); });
+  document.getElementById('checkoutBtn')?.addEventListener('click',()=>{ alert("Thank you for grounding with Terra Tactus. Your order honors slow land ethics."); cart = []; renderCart(); cartOverlay.classList.remove('active'); });
+  document.querySelectorAll('a[href^="#"]').forEach(link => { link.addEventListener('click', function(e) { const hash = this.getAttribute('href'); if(hash==="#") return; const target = document.querySelector(hash); if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); } }); });
+
+  renderProducts();
+  initTheme();
+  loadCart();
+  document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+</script>
+</body>
+</html>
